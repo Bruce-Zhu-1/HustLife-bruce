@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="hero">
+    <view class="hero-title">{{user.name}}（{{user.role}}）</view>
+    <view class="hero-sub">{{user.studentId}} · {{user.college}} · {{user.major}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>🔐 一键切换 RBAC 演示角色</text></view>
+    <view style="display:flex;gap:12rpx;flex-wrap:wrap;">
+      <view class="btn-primary" style="flex:1;" data-role="student" bindtap="switchRole">本科生</view>
+      <view class="btn-green" style="flex:1;" data-role="club_lead" bindtap="switchRole">社团负责人</view>
+      <view class="btn-primary" style="flex:1;" data-role="advisor" bindtap="switchRole">辅导员</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>🎯 华科明星社团与校园活动</text></view>
+    <view wx:for="{{events}}" wx:key="id" class="row-item">
+      <view style="font-weight:700;">{{item.title}}</view>
+      <view class="muted">{{item.clubName}} · {{item.location}} · {{item.registeredCount}}/{{item.capacity}}人</view>
+    </view>
+  </view>
+</view>

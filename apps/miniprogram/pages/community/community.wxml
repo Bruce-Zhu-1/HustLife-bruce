@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title"><text>🌲 喻园匿名树洞（实名隔离）</text></view>
+    <view wx:for="{{posts}}" wx:key="id" class="row-item">
+      <view style="display:flex;justify-content:space-between;font-size:22rpx;color:#004c97;font-weight:700;">
+        <text>{{item.holeNumber}} · {{item.tag}}</text>
+        <text>♥ {{item.likes}} · 💬 {{item.commentCount}}</text>
+      </view>
+      <view style="margin-top:8rpx;line-height:1.5;">{{item.content}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>🛍 校园二手市场</text></view>
+    <view wx:for="{{items}}" wx:key="id" class="row-item">
+      <view style="display:flex;justify-content:space-between;">
+        <text style="font-weight:700;">{{item.title}}</text>
+        <text style="color:#e11d48;font-weight:800;">¥{{item.price}}</text>
+      </view>
+      <view class="muted">{{item.campusZone}} · {{item.condition}} · 卖家 {{item.sellerName}}</view>
+    </view>
+  </view>
+</view>

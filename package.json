@@ -1,0 +1,32 @@
+{
+  "name": "hustlife-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HustLife (华中大·校脉) — 全场景一站式华中科技大学校园生活平台（网站 + 微信小程序 + 桌面/移动软件 + 模块化单体后端）",
+  "workspaces": [
+    "packages/*",
+    "apps/api",
+    "apps/web",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm --workspace=@hustlife/api run dev",
+    "dev:web": "npm --workspace=@hustlife/web run dev",
+    "dev:desktop": "npm --workspace=@hustlife/desktop run dev",
+    "build": "npm --workspace=@hustlife/shared run build && npm --workspace=@hustlife/api run build && npm --workspace=@hustlife/web run build && npm --workspace=@hustlife/desktop run build",
+    "seed": "npm --workspace=@hustlife/api run seed",
+    "test": "vitest run",
+    "typecheck": "npm --workspace=@hustlife/shared run typecheck && npm --workspace=@hustlife/api run typecheck && npm --workspace=@hustlife/web run typecheck && npm --workspace=@hustlife/desktop run typecheck",
+    "verify": "node scripts/verify-all.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

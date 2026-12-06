@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="hero">
+    <view class="hero-sub">华中科技大学 · 珞喻路 1037 号 · 森林大学</view>
+    <view class="hero-title">你好，{{userName}} 🌲</view>
+    <view class="hero-sub" style="margin-top:8rpx;">明德厚学，求是创新 · 一站式校园工作台</view>
+  </view>
+
+  <view wx:if="{{rushWarnings.length > 0}}" class="badge-warn">
+    <view style="font-weight:700;margin-bottom:6rpx;">⚠ 华科跨区奔袭高危预警</view>
+    <view wx:for="{{rushWarnings}}" wx:key="index">{{item.message}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">
+      <text>📅 今日课表</text>
+      <text class="muted">共 {{todaySlots.length}} 节</text>
+    </view>
+    <view wx:for="{{todaySlots}}" wx:key="id" class="row-item">
+      <view style="font-weight:700;">{{item.courseName}}（第{{item.startSlot}}-{{item.endSlot}}节）</view>
+      <view class="muted">{{item.buildingName}} {{item.roomCode}} · {{item.teacher}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>🍜 食堂实时拥挤度</text></view>
+    <view wx:for="{{canteens}}" wx:key="id" class="row-item" style="display:flex;justify-content:space-between;">
+      <text style="font-weight:600;">{{item.name}}（{{item.zone}}）</text>
+      <text style="color:{{item.crowdLevel > 75 ? '#dc2626' : '#1e7e5a'}};font-weight:700;">拥挤度 {{item.crowdLevel}}%</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>💳 校园卡 &amp; 宿舍电费</text></view>
+    <view style="display:flex;gap:16rpx;">
+      <view class="row-item" style="flex:1;margin-bottom:0;">
+        <view class="muted">校园卡余额</view>
+        <view style="font-size:36rpx;font-weight:800;color:#004c97;">¥{{cardBalance}}</view>
+      </view>
+      <view class="row-item" style="flex:1;margin-bottom:0;">
+        <view class="muted">{{dormName}}</view>
+        <view style="font-size:36rpx;font-weight:800;color:#1e7e5a;">{{dormKwh}} 度</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>🚌 校内小白倒计时</text></view>
+    <view wx:for="{{shuttles}}" wx:key="id" class="row-item" style="display:flex;justify-content:space-between;">
+      <text style="font-weight:600;">{{item.name}}</text>
+      <text style="color:#0284c7;font-weight:700;">{{item.nextInMin}}分钟</text>
+    </view>
+  </view>
+</view>

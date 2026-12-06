@@ -1,0 +1,24 @@
+{
+  "description": "HustLife (华中大·校脉) 微信小程序工程（支持微信开发者工具游客模式/测试号免注册直接运行）",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": ["typescript"]
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.0",
+  "appid": "touristappid",
+  "projectname": "HustLife-MiniProgram",
+  "condition": {}
+}

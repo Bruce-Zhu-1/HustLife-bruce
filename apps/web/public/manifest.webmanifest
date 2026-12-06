@@ -1,0 +1,16 @@
+{
+  "name": "HustLife · 华中大校脉",
+  "short_name": "HustLife",
+  "description": "华中科技大学一站式全场景智慧校园生活平台（明德厚学，求是创新）",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcf9f7",
+  "theme_color": "#fcf9f7",
+  "icons": [
+    {
+      "src": "/hustlife-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

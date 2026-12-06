@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">
+      <text>🗺 喻园导航（东九 → 韵苑）</text>
+      <text class="btn-green" bindtap="toggleStrategy">{{strategyLabel}}</text>
+    </view>
+    <view wx:if="{{route}}" class="row-item">
+      <view style="font-weight:700;">总距离 {{route.totalDistanceMeters}}m · 步行 {{route.walkMinutes}}分钟 / 骑行 {{route.bikeMinutes}}分钟</view>
+      <view wx:for="{{route.tips}}" wx:key="index" style="color:#d97706;font-size:22rpx;margin-top:6rpx;">• {{item}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>📖 图书馆 / 启明研讨室预约</text></view>
+    <view wx:for="{{rooms}}" wx:key="id" class="row-item">
+      <view style="font-weight:700;">{{item.name}}（限{{item.capacity}}人）</view>
+      <view class="muted">{{item.buildingName}} {{item.floor}} · 已占用 {{item.occupiedHours.length}} 个时段</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title"><text>🏫 实时空教室（3-4节）</text></view>
+    <view wx:for="{{classrooms}}" wx:key="id" class="row-item" style="display:flex;justify-content:space-between;">
+      <text style="font-weight:600;">{{item.buildingName}} {{item.roomCode}}</text>
+      <text style="color:#1e7e5a;">{{item.seats}}座 · 空调/插座</text>
+    </view>
+  </view>
+</view>

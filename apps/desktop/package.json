@@ -1,0 +1,30 @@
+{
+  "name": "@hustlife/desktop",
+  "version": "1.0.0",
+  "description": "HustLife 跨平台桌面软件 (Electron) 与移动 App (Capacitor) 工程",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dev": "npm run build && electron .",
+    "pack": "npm run build && electron-builder --dir",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:linux": "npm run build && electron-builder --linux"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "electron": "^35.0.0"
+  },
+  "build": {
+    "appId": "edu.hust.hustlife",
+    "productName": "HustLife 华中大校脉",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "../web/dist/**/*"
+    ]
+  }
+}

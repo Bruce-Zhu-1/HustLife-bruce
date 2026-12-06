@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- HustLife 「一山一门」印章：喻家山脊线 + 南大门两柱一楣 + 银杏金灯 -->
+  <rect width="64" height="64" rx="18" fill="#1d1b18" />
+  <path d="M11 33 C 18 24, 23 22, 29 28 C 33 20, 40 16, 53 31" fill="none" stroke="#fcf9f7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+  <rect x="19" y="37" width="26" height="3.4" rx="1.7" fill="#fcf9f7" />
+  <rect x="21.5" y="40" width="3.6" height="13" rx="1.4" fill="#fcf9f7" />
+  <rect x="38.9" y="40" width="3.6" height="13" rx="1.4" fill="#fcf9f7" />
+  <circle cx="44" cy="17" r="3.4" fill="#d2aa55" />
+</svg>

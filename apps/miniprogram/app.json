@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/academic/academic",
+    "pages/life/life",
+    "pages/community/community",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#004C97",
+    "navigationBarTitleText": "HustLife · 华中大校脉",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F4F7FB"
+  },
+  "tabBar": {
+    "color": "#64748B",
+    "selectedColor": "#004C97",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "工作台" },
+      { "pagePath": "pages/academic/academic", "text": "课表DDL" },
+      { "pagePath": "pages/life/life", "text": "生活地图" },
+      { "pagePath": "pages/community/community", "text": "树洞二手" },
+      { "pagePath": "pages/profile/profile", "text": "我的社团" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

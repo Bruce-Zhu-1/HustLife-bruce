@@ -1,0 +1,90 @@
+/* HustLife 华中科技大学小程序视觉设计系统：华科深蓝 #004C97 + 森林绿 #1E7E5A + 银杏金 #D98A1C */
+page {
+  background-color: #f4f7fb;
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+}
+
+.container {
+  padding: 24rpx;
+}
+
+.hero {
+  background: linear-gradient(135deg, #003d7a 0%, #005596 55%, #1e7e5a 100%);
+  color: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 76, 151, 0.18);
+}
+
+.hero-sub {
+  font-size: 22rpx;
+  color: #a7f3d0;
+}
+
+.hero-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  margin-top: 8rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #dce5f0;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #004c97;
+  margin-bottom: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.row-item {
+  background: #f1f5f9;
+  border-radius: 14rpx;
+  padding: 18rpx 20rpx;
+  margin-bottom: 12rpx;
+}
+
+.badge-warn {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #fecaca;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #004c97, #0a6894);
+  color: #ffffff;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  padding: 16rpx 24rpx;
+  text-align: center;
+}
+
+.btn-green {
+  background: #1e7e5a;
+  color: #ffffff;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+  padding: 12rpx 20rpx;
+  text-align: center;
+}
+
+.muted {
+  color: #64748b;
+  font-size: 24rpx;
+}

@@ -1,0 +1,543 @@
+@import "tailwindcss" source("../src");
+
+/* 深色模式跟随 AuthContext 在 <html> 上切换的 .dark 类，而不是系统偏好 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   HustLife 「纸 · 墨 · 山」设计系统
+   视觉母本：craft.do —— 米白纸面、墨色文字、衬线标题、低饱和自然色、
+   多层暖调柔影与玻璃描边。所有颜色与阴影值均取自 craft.do 线上 CSS 后再本地化。
+   字体参照 Claude 网页版（Anthropic Serif 阅读体 + 系统无衬线界面体），
+   圆角与材质参照 Apple：连续曲率圆角（corner-shape）、半像素描边、高饱和毛玻璃。
+   ========================================================================== */
+
+@theme {
+  /* 字体：Anthropic Serif 为专有字体，以开源的 Source Serif 4（同为书卷气的过渡体衬线、带光学尺寸）+ Noto Serif SC 代替；
+     界面体与 Claude 一样回落系统字体：苹果设备用 SF Pro / 苹方，Windows 用 Inter / 微软雅黑 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Apple 式圆角阶梯：小控件 8–12，卡片 20–28 */
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+
+  /* 更克制的字重：全站 bold 不再“喊叫” */
+  --font-weight-semibold: 560;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+
+  /* 暖调柔影（craft 原值：#554536 棕调阴影） */
+  --shadow-sm: 0 1px 2px rgb(85 69 54 / 0.06), 0 1px 1px rgb(3 3 2 / 0.03);
+  --shadow: 0 1px 2px rgb(85 69 54 / 0.06), 0 4px 12px rgb(85 69 54 / 0.05);
+  --shadow-md: 0 2px 4px rgb(85 69 54 / 0.05), 0 8px 24px rgb(85 69 54 / 0.07);
+  --shadow-lg: 0 4px 9px rgb(0 0 0 / 0.04), 0 16px 32px rgb(85 69 54 / 0.08);
+  --shadow-xl: 7px 8px 22px rgb(85 69 54 / 0.08), 26px 31px 41px rgb(85 69 54 / 0.07);
+  --shadow-2xl: 0 4px 9px rgb(0 0 0 / 0.07), 0 16px 16px rgb(0 0 0 / 0.06), 0 36px 22px rgb(0 0 0 / 0.04), 0 65px 26px rgb(0 0 0 / 0.01), 0 0 0 1px rgb(0 0 0 / 0.03);
+
+  /* 低饱和自然色板（craft: green-4 #3f8850 / blue-4 #427e8a / purple-4 #4b68c3 / red-4 #bb433a / orange-4 #b25620 / yellow-4 #987e1b）
+     覆盖 Tailwind 默认色，让各页面原有的状态色自动变得温润 */
+  --color-emerald-200: #cfe3d3;
+  --color-emerald-300: #a3c9ab;
+  --color-emerald-400: #74a882;
+  --color-emerald-500: #519466;
+  --color-emerald-600: #3f8850;
+  --color-emerald-700: #336e41;
+
+  --color-green-500: #519466;
+  --color-green-600: #3f8850;
+
+  --color-red-300: #e3a59f;
+  --color-red-400: #d1786f;
+  --color-red-500: #c45a50;
+  --color-red-600: #bb433a;
+  --color-red-700: #9a362f;
+
+  --color-amber-200: #efe0b8;
+  --color-amber-300: #e2c788;
+  --color-amber-400: #d2aa55;
+  --color-amber-500: #b88a2c;
+  --color-amber-600: #987e1b;
+  --color-amber-700: #7a6414;
+
+  --color-orange-500: #c06a33;
+  --color-orange-600: #b25620;
+
+  --color-blue-400: #8197d6;
+  --color-blue-500: #5f7aca;
+  --color-blue-600: #4b68c3;
+  --color-blue-700: #3d559f;
+
+  --color-sky-400: #78a9b3;
+  --color-sky-500: #5a929d;
+  --color-sky-600: #427e8a;
+  --color-sky-300: #a6c8cf;
+  --color-sky-700: #356a75;
+
+  --color-teal-600: #427e8a;
+
+  --color-rose-400: #cf8396;
+  --color-rose-500: #b8667a;
+  --color-rose-600: #a5506a;
+  --color-rose-300: #e0aab7;
+  --color-rose-700: #874157;
+
+  --color-violet-600: #6b5fb0;
+  --color-purple-600: #8a4f9a;
+
+  --color-slate-300: #cfc9c1;
+  --color-slate-400: #a59d93;
+  --color-slate-500: #7d756b;
+  --color-slate-600: #5e574f;
+  --color-slate-900: #1f1d1a;
+  --color-slate-950: #151412;
+
+  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-fade: fade 0.4s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+:root {
+  /* —— 纸与墨 —— */
+  --paper: #fcf9f7;           /* craft --color-beige */
+  --paper-deep: #f5efe8;
+  --ink: #1d1b18;             /* 暖墨黑（craft #030302 提亮一档，长时阅读更柔和） */
+  --ink-soft: rgb(3 3 2 / 0.62);
+  --hairline: rgb(3 3 2 / 0.08);
+  --hairline-strong: rgb(3 3 2 / 0.13);
+
+  /* —— 华科品牌色，降饱和为“墨蓝 / 梧桐绿 / 银杏金” —— */
+  --hust-blue: #2f5b86;
+  --hust-blue-deep: #1f4266;
+  --hust-forest: #3f7a55;
+  --hust-ginkgo: #b8862c;
+
+  /* —— 语义层（沿用旧变量名，全站组件无需改动即可换肤） —— */
+  --surface-bg: var(--paper);
+  --surface-card: #ffffff;
+  --surface-subtle: #f6f1eb;
+  --surface-glass: rgb(255 255 255 / 0.62);
+  --text-main: var(--ink);
+  --text-muted: #7a7166;
+  --border-color: rgb(3 3 2 / 0.08);
+
+  --card-shadow: 0 0 0 1px rgb(3 3 2 / 0.045), 0 1px 2px rgb(85 69 54 / 0.05), 0 6px 16px -4px rgb(85 69 54 / 0.07);
+  --card-shadow-hover: 0 0 0 1px rgb(3 3 2 / 0.06), 0 2px 4px rgb(85 69 54 / 0.05), 0 18px 36px -10px rgb(85 69 54 / 0.16);
+  --glass-edge: linear-gradient(#ffffffa3 40%, #fff0 75% 95%, #ffffffa3 100%);
+
+  --radius-card: 22px;
+  --radius-control: 12px;
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #151412;
+  --paper-deep: #1b1a17;
+  --ink: #f2ede6;
+  --ink-soft: rgb(242 237 230 / 0.65);
+  --hairline: rgb(255 255 255 / 0.07);
+  --hairline-strong: rgb(255 255 255 / 0.12);
+
+  --hust-blue: #8fb2d6;
+  --hust-blue-deep: #6f95bd;
+  --hust-forest: #8cc29d;
+  --hust-ginkgo: #e0b665;
+
+  --surface-bg: var(--paper);
+  --surface-card: #1d1c19;
+  --surface-subtle: #262420;
+  --surface-glass: rgb(29 28 25 / 0.66);
+  --text-main: var(--ink);
+  --text-muted: #a39a8e;
+  --border-color: rgb(255 255 255 / 0.08);
+
+  --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 20px -6px rgb(0 0 0 / 0.4);
+  --card-shadow-hover: 0 0 0 1px rgb(255 255 255 / 0.09), 0 2px 4px rgb(0 0 0 / 0.3), 0 20px 40px -12px rgb(0 0 0 / 0.55);
+  --glass-edge: linear-gradient(#ffffff2e 40%, #fff0 75% 95%, #ffffff1f 100%);
+
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--surface-bg);
+}
+
+body {
+  background-color: var(--surface-bg);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  /* 中文正文略放字距、拉开行高；中西文之间自动留出四分之一空格（支持的浏览器） */
+  letter-spacing: 0.015em;
+  line-height: 1.6;
+  text-autospace: normal;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* 纸张颗粒：极轻的噪点，让大面积米白不显得“塑料” */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark body::before {
+  opacity: 0.05;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: rgb(66 126 138 / 0.22);
+}
+
+@layer components {
+  /* ---------- 排版 ---------- */
+  .serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    letter-spacing: -0.005em;
+  }
+
+  /* 大标题：中文衬线不压字距，只收紧标点（palt），行高留足 */
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    font-feature-settings: "palt";
+    letter-spacing: -0.01em;
+    line-height: 1.14;
+  }
+
+  /* 长文阅读体：树洞正文、商品描述等，对应 Claude 回复正文的衬线排版 */
+  .prose-serif {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+  }
+
+  .eyebrow {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* 数字：衬线 + 等宽数字，像杂志里的数据 */
+  .hust-num {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1.1;
+  }
+
+  /* ---------- 纸面卡片 ---------- */
+  .hust-card {
+    background-color: var(--surface-card);
+    border: 0;
+    border-radius: var(--radius-card);
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hust-card-lift:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  /* 玻璃：craft navbar-gradient + 半像素高光描边 */
+  .glass {
+    position: relative;
+    background: var(--surface-glass);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    backdrop-filter: blur(24px) saturate(1.8);
+    box-shadow: 0 0 0 0.5px var(--hairline-strong), 0 12px 32px -12px rgb(85 69 54 / 0.18);
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    padding: 1px;
+    background: var(--glass-edge);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* 深色山景面板：取自 craft mountain_blue_bg / mountain_green_bg 的色调，保证白字可读 */
+  .hust-gradient {
+    background:
+      radial-gradient(120% 90% at 85% 0%, rgb(232 214 186 / 0.28) 0%, transparent 55%),
+      radial-gradient(90% 80% at 0% 100%, rgb(63 122 85 / 0.55) 0%, transparent 60%),
+      linear-gradient(160deg, #23384d 0%, #2c4955 48%, #354f45 100%);
+  }
+
+  .hust-bar {
+    background: linear-gradient(180deg, var(--hust-blue) 0%, color-mix(in oklab, var(--hust-blue) 55%, var(--hust-forest)) 100%);
+  }
+
+  /* ---------- 按钮 ---------- */
+  .hust-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(3 3 2 / 0.18), 0 6px 14px -6px rgb(3 3 2 / 0.35);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+  .hust-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 2px 4px rgb(3 3 2 / 0.16), 0 12px 22px -8px rgb(3 3 2 / 0.4);
+  }
+  .hust-btn-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .hust-btn-primary:disabled {
+    opacity: 0.45;
+    transform: none;
+  }
+
+  .hust-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 999px;
+    font-weight: 500;
+    color: var(--text-main);
+    background: var(--surface-card);
+    box-shadow: 0 0 0 1px var(--hairline-strong), 0 1px 2px rgb(85 69 54 / 0.06);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+  }
+  .hust-btn-ghost:hover {
+    box-shadow: 0 0 0 1px var(--hairline-strong), 0 6px 14px -6px rgb(85 69 54 / 0.25);
+    transform: translateY(-1px);
+  }
+
+  .hust-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    width: 36px;
+    border-radius: 999px;
+    color: var(--text-main);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .hust-icon-btn:hover {
+    background: rgb(3 3 2 / 0.05);
+  }
+  .dark .hust-icon-btn:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+
+  /* 选中态（替代旧的大面积品牌蓝块）：墨色纸片 */
+  .hust-active {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    box-shadow: 0 1px 2px rgb(3 3 2 / 0.16), 0 6px 14px -8px rgb(3 3 2 / 0.4);
+  }
+
+  /* 分段标签：未选中时是安静的文字，选中后浮起一张白纸 */
+  .hust-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgb(3 3 2 / 0.04);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .dark .hust-tabs {
+    background: rgb(255 255 255 / 0.04);
+  }
+  .hust-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hust-tab:hover {
+    color: var(--text-main);
+  }
+  .hust-tab[data-active="true"] {
+    color: var(--text-main);
+    background: var(--surface-card);
+    box-shadow: 0 0 0 1px var(--hairline), 0 1px 2px rgb(85 69 54 / 0.08), 0 4px 10px -4px rgb(85 69 54 / 0.18);
+  }
+
+  /* 轻量标签 */
+  .hust-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: rgb(3 3 2 / 0.04);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .dark .hust-chip {
+    background: rgb(255 255 255 / 0.05);
+  }
+
+  /* ---------- 表单 ---------- */
+  .hust-input {
+    background-color: var(--surface-card);
+    border: 0;
+    box-shadow: inset 0 0 0 1px var(--hairline-strong), 0 1px 2px rgb(85 69 54 / 0.04);
+    color: var(--text-main);
+    border-radius: var(--radius-control);
+    padding: 10px 14px;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    outline: none;
+    transition: box-shadow 0.2s ease;
+  }
+  .hust-input::placeholder {
+    color: color-mix(in oklab, var(--text-muted) 75%, transparent);
+  }
+  .hust-input:focus {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hust-blue) 70%, transparent), 0 0 0 4px color-mix(in oklab, var(--hust-blue) 14%, transparent);
+  }
+
+  /* 弹窗遮罩：暖调、带模糊 */
+  .hust-scrim {
+    background: rgb(29 24 18 / 0.32);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    animation: fade 0.25s ease both;
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .hust-divide > * + * {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .stagger > * {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .stagger > *:nth-child(2) { animation-delay: 40ms; }
+  .stagger > *:nth-child(3) { animation-delay: 80ms; }
+  .stagger > *:nth-child(4) { animation-delay: 120ms; }
+  .stagger > *:nth-child(5) { animation-delay: 160ms; }
+  .stagger > *:nth-child(6) { animation-delay: 200ms; }
+  .stagger > *:nth-child(7) { animation-delay: 240ms; }
+  .stagger > *:nth-child(8) { animation-delay: 280ms; }
+
+  .marquee {
+    animation: drift 48s linear infinite;
+  }
+}
+
+/* Apple 连续曲率圆角：支持 corner-shape 的浏览器（Chrome 139+）把圆弧换成超椭圆，
+   超椭圆同半径下视觉更小，所以同步放大半径；胶囊和圆形保持正圆。不支持的浏览器维持普通圆角 */
+@supports (corner-shape: squircle) {
+  :root {
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 19px;
+    --radius-2xl: 27px;
+    --radius-3xl: 38px;
+    --radius-card: 30px;
+    --radius-control: 16px;
+  }
+  * {
+    corner-shape: squircle;
+  }
+  [class*="rounded-full"],
+  .hust-btn-primary,
+  .hust-btn-ghost,
+  .hust-icon-btn,
+  .hust-tabs,
+  .hust-tab,
+  .hust-chip {
+    corner-shape: round;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(125 117 107 / 0.28);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
