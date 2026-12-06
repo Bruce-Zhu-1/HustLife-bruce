@@ -101,6 +101,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // 建立 WebSocket 实时连接（私信 + 通知）
   useEffect(() => {
     if (!token || !user) return;
+    if (import.meta.env.VITE_CLOUD_POLLING === '1') {
+      const poll = window.setInterval(async () => {
+        if (document.hidden) return;
+        try {
+          const result = await api.get<{ unreadNotifications: number }>('/api/auth/me');
+          setUnreadCount(result.unreadNotifications);
+        } catch { /* Retry on the next poll. */ }
+      }, 30_000);
+      return () => window.clearInterval(poll);
+    }
     let alive = true;
     let ws: WebSocket | null = null;
     try {

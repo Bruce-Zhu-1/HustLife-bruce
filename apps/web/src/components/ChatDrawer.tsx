@@ -65,6 +65,16 @@ export const ChatDrawer: React.FC<{
     if (activePeer) loadMessages(activePeer.id);
   }, [open, lastWsEvent, activePeer, loadConversations, loadMessages]);
 
+  useEffect(() => {
+    if (!open || wsConnected) return;
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      void loadConversations();
+      if (activePeer) void loadMessages(activePeer.id);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [open, wsConnected, activePeer, loadConversations, loadMessages]);
+
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activePeer || !draft.trim()) return;

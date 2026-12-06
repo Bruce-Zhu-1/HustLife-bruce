@@ -170,8 +170,8 @@ authRoutes.get('/me', authMiddleware, (c) => {
 
 authRoutes.get('/users', authMiddleware, (c) => {
   const db = getDb();
-  const list = db.queryAll<UserRow>(`SELECT * FROM users ORDER BY role ASC, name ASC`);
-  return c.json({ users: list.map(toPublicUser) });
+  const list = db.queryAll(`SELECT id, name, role, avatar_color AS "avatarColor" FROM users ORDER BY role ASC, name ASC`);
+  return c.json({ users: list });
 });
 
 authRoutes.get('/notifications', authMiddleware, (c) => {

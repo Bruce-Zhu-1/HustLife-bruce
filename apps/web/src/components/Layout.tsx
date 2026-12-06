@@ -155,7 +155,7 @@ export const Layout: React.FC<{
                 {wsConnected && <span className="absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-60" />}
                 <span className={`relative h-1.5 w-1.5 rounded-full ${wsConnected ? 'bg-emerald-500' : 'bg-amber-400'}`} />
               </span>
-              {wsConnected ? `${onlineCount} 人在线` : '本地模式'}
+              {wsConnected ? `${onlineCount} 人在线` : import.meta.env.VITE_CLOUD_POLLING === '1' ? '云端模式' : '本地模式'}
             </span>
             <a href="/docs" target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-[var(--text-main)] transition-colors">
               <BookOpenText className="h-3 w-3" /> API

@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { getDb } from '../infra/db/client.js';
 import type { Context, Next } from 'hono';
 import { hasPermission, type Permission, type UserRole } from '@hustlife/shared';
 import { env } from '../infra/env.js';
@@ -66,7 +67,10 @@ export function signRefreshToken(payload: Omit<AuthTokenPayload, 'exp'>): string
 }
 
 export function verifyAccessToken(token: string): AuthTokenPayload | null {
-  return verifyToken(token, env.JWT_SECRET);
+  const payload = verifyToken(token, env.JWT_SECRET);
+  if (!payload) return null;
+  const profile = getDb().queryOne<{ name: string }>('SELECT name FROM users WHERE id = ?', [payload.sub]);
+  return profile ? { ...payload, name: profile.name } : null;
 }
 
 /**
@@ -77,18 +81,13 @@ export function deriveAnonHash(userId: string): string {
   return crypto.createHmac('sha256', env.ANON_PEPPER).update(`hustlife:anon:${userId}`).digest('hex').slice(0, 24);
 }
 
-const ANON_NAMES = [
-  'Alice', 'Bob', 'Carol', 'Dave', 'Eve', 'Frank', 'Grace', 'Heidi',
-  'Ivan', 'Judy', 'Kevin', 'Luna', 'Mallory', 'Niaj', 'Olivia', 'Peggy',
-  'Quinn', 'Rupert', 'Sybil', 'Trent', 'Uma', 'Victor', 'Wendy', 'Yuki',
-  '喻家梧桐', '醉晚行者', '东九学霸', '西十二跑者', '百景干饭人', '青年园锦鲤',
-];
+const ANON_NAMES = ['华华', '小小', '科科'];
 
 export function derivePostAlias(postId: number, anonHash: string, postOwnerAnonHash: string): string {
   if (anonHash === postOwnerAnonHash) return '洞主';
   const digest = crypto.createHmac('sha256', env.ANON_PEPPER).update(`post:${postId}:${anonHash}`).digest();
   const idx = digest.readUInt16BE(0) % ANON_NAMES.length;
-  const suffix = (digest.readUInt8(2) % 90) + 10;
+  const suffix = (digest.readUInt32BE(2) % 9000) + 1000;
   return `${ANON_NAMES[idx]}#${suffix}`;
 }
 

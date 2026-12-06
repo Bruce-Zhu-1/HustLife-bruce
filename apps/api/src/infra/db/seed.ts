@@ -1,3 +1,4 @@
+import { migrateCampusNames } from './migrateCampusNames.js';
 import { rangeToWeekMask } from '@hustlife/shared';
 import { getDb, type DbAdapter } from './client.js';
 import { deriveAnonHash, derivePostAlias, hashPassword } from '../../middleware/security.js';
@@ -22,6 +23,7 @@ export const DEFAULT_DASHBOARD_CARDS = [
 export function seedDatabase(db: DbAdapter = getDb(), force = false) {
   const existing = db.queryOne<{ cnt: number }>(`SELECT COUNT(*) AS cnt FROM users`);
   if (!force && existing && existing.cnt > 0) {
+    migrateCampusNames(db);
     // 只更新旧版预置活动的原始文案，保留已经编辑过的活动介绍。
     db.run('UPDATE campus_events SET description = ? WHERE id = ? AND description = ?', [
       SALON_DESCRIPTION,
@@ -41,10 +43,10 @@ export function seedDatabase(db: DbAdapter = getDb(), force = false) {
     // 1. Users (4 角色完整覆盖 RBAC 演示)
     const users = [
       // 本地演示身份
-      ['u-student', 'U000000001', '演示学生', 'student@example.invalid', pwdHash, 'student', '华中科技大学', '演示班级', '韵苑', '#004C97'],
-      ['u-clublead', 'U000000002', '社团负责人', 'club@example.invalid', pwdHash, 'club_lead', '华中科技大学', 'HustLife 项目组', '沁苑', '#1E7E5A'],
+      ['u-student', 'U000000001', '华华', 'student@example.invalid', pwdHash, 'student', '华中科技大学', '计算机科学与技术', '韵苑', '#004C97'],
+      ['u-clublead', 'U000000002', '小小', 'club@example.invalid', pwdHash, 'club_lead', '华中科技大学', 'HustLife 项目组', '沁苑', '#1E7E5A'],
       ['u-advisor', 'advisor01', '辅导员', 'advisor@example.invalid', pwdHash, 'advisor', '华中科技大学', '辅导员岗位账号', '主区', '#B45309'],
-      ['u-admin', 'admin01', '系统管理员', 'admin@example.invalid', pwdHash, 'admin', '华中科技大学', 'HustLife 项目组', '主区', '#7C2D12'],
+      ['u-admin', 'admin01', '科科', 'admin@example.invalid', pwdHash, 'admin', '华中科技大学', 'HustLife 项目组', '主区', '#7C2D12'],
     ];
     for (const u of users) {
       db.run(
@@ -185,7 +187,7 @@ export function seedDatabase(db: DbAdapter = getDb(), force = false) {
     const reviews = [
       ['rev-1', 'c-se', 'u-clublead', '匿名华科人', 4.9, 3.8, 4.7, '2026春', '老师们非常紧跟软件工程前沿，鼓励结合 AI 辅助架构设计与真实项目落地，只要认真做完课设给分超级友好！', 42],
       ['rev-2', 'c-os', 'u-student', '匿名华科人', 4.7, 4.8, 4.1, '2026春', '神课但实验真的很硬核！写完页表和调度器对底层彻底通透。温馨提示：千万别和东九的课连堂排在西十二，亲测跑断腿！', 68],
-      ['rev-3', 'c-net', 'u-clublead', '社团负责人', 4.6, 3.5, 4.5, '2026春', '抓包实验清晰明了，重点突出，考前把课堂 PPT 和历年卷刷一遍稳拿 90+。', 29],
+      ['rev-3', 'c-net', 'u-clublead', '小小', 4.6, 3.5, 4.5, '2026春', '抓包实验清晰明了，重点突出，考前把课堂 PPT 和历年卷刷一遍稳拿 90+。', 29],
       ['rev-4', 'c-ml', 'u-student', '匿名华科人', 4.8, 4.0, 4.6, '2026春', '推导严谨又不枯燥，期末大作业可以自己选校园场景做检索或推荐，收获极大。', 35],
       ['rev-5', 'c-his', 'u-clublead', '匿名华科人', 4.9, 1.8, 4.9, '2026春', '喻家山宝藏公选课！老师讲武汉和华科建校史特别有感染力，工作量极小，强推。', 91],
     ];
@@ -366,7 +368,7 @@ export function seedDatabase(db: DbAdapter = getDb(), force = false) {
       [anonClubLead, '匿名洞主', 1, '喻园日常', '刚骑车从东九爬绝望坡回韵苑，腿已经不是自己的了……顺手安利一下 HustLife 地图的「无障碍/平缓模式」，原来绕东十二东侧绿道居然真的不爬陡坡！', 83],
       [anonStudent, '匿名洞主', 1, '学习科研', '救命！周一 1-2 节在东九 D302 上软件工程，3-4 节居然在西十二 N204 上操作系统！刚才系统直接弹红字「跨区奔袭高危预警」，有没有同路搭子拼车/一起骑车冲？', 64],
       [anonAdvisor, '匿名洞主', 1, '喻园日常', '傍晚五点半的醉晚亭和青年园真的绝美，梧桐树影洒在湖面上，不愧是 1037 森林大学！大家期末复习累了记得出来吹吹风。', 92],
-      [anonClubLead, '社团负责人（实名）', 0, '组队招募', '《软件工程》课程设计 & 秋季 HackDay 招募 1 名对 UI 动效/小程序感兴趣的华科小伙伴，技术栈 TypeScript + React + Hono，氛围超好，欢迎私信或评论区冒泡！', 31],
+      [anonClubLead, '小小（实名）', 0, '组队招募', '《软件工程》课程设计 & 秋季 HackDay 招募 1 名对 UI 动效/小程序感兴趣的华科小伙伴，技术栈 TypeScript + React + Hono，氛围超好，欢迎私信或评论区冒泡！', 31],
     ];
 
     posts.forEach((p, idx) => {
@@ -398,16 +400,16 @@ export function seedDatabase(db: DbAdapter = getDb(), force = false) {
     db.run(
       `INSERT INTO peer_eval_sessions (id, creator_id, course_name, team_name, members_json, due_at, status)
        VALUES (?, ?, ?, ?, ?, ?, 'OPEN')`,
-      ['pe-se-01', 'u-advisor', 'CS301 软件工程', 'HustLife 项目组', JSON.stringify(['演示学生', '社团负责人', '系统管理员']), `${in5Days}T23:59:00`]
+      ['pe-se-01', 'u-advisor', 'CS301 软件工程', 'HustLife 项目组', JSON.stringify(['华华', '小小', '科科']), `${in5Days}T23:59:00`]
     );
 
     // 13. 校园二手市场、失物招领、跑腿任务与初始聊天
     const marketItems = [
-      ['mk-1', 'u-clublead', '社团负责人', '捷安特 ATX 校园代步山地车（东九↔西十二神器）', '刹车灵敏、变速顺滑，加装后货架与密码锁，骑绝望坡轻轻松松，毕业季低价出给学弟学妹，沁苑/百景园可看车试骑。', 480, 1299, '代步骑行', '沁苑', '九成新', 'AVAILABLE', 128],
-      ['mk-2', 'u-student', '演示学生', '同济第七版《高等数学》上下册 + 华科历年期末真题手写笔记', '重点勾画清晰，附带完整微积分错题整理与华科期中期末模拟卷，非常适合大一新生。', 28, 96, '教材资料', '韵苑', '九五新', 'AVAILABLE', 94],
-      ['mk-3', 'u-clublead', '社团负责人', '2027 计算机 408 考研王道四件套（数据结构/计组/OS/计网）', '几乎全新，仅有少量铅笔标注，韵苑或计算机学院东五楼自提。', 75, 220, '教材资料', '东九/主区', '九五新', 'AVAILABLE', 76],
-      ['mk-4', 'u-admin', '系统管理员', '罗技静音无线机械键盘 + 支架（宿舍夜间写代码不扰民）', '红轴轻音手感极佳，支持蓝牙/2.4G 双模切换，自习室和宿舍都很安静。', 185, 399, '数码电子', '东九/主区', '九成新', 'AVAILABLE', 63],
-      ['mk-5', 'u-student', '演示学生', '索尼 WH-1000XM4 头戴主动降噪耳机（主图学习神器）', '续航强劲、降噪顶级，在东九自习或图书馆戴上瞬间安静，附原装收纳包。', 790, 1699, '数码电子', '韵苑', '九成新', 'AVAILABLE', 112],
+      ['mk-1', 'u-clublead', '小小', '捷安特 ATX 校园代步山地车（东九↔西十二神器）', '刹车灵敏、变速顺滑，加装后货架与密码锁，骑绝望坡轻轻松松，毕业季低价出给学弟学妹，沁苑/百景园可看车试骑。', 480, 1299, '代步骑行', '沁苑', '九成新', 'AVAILABLE', 128],
+      ['mk-2', 'u-student', '华华', '同济第七版《高等数学》上下册 + 华科历年期末真题手写笔记', '重点勾画清晰，附带完整微积分错题整理与华科期中期末模拟卷，非常适合大一新生。', 28, 96, '教材资料', '韵苑', '九五新', 'AVAILABLE', 94],
+      ['mk-3', 'u-clublead', '小小', '2027 计算机 408 考研王道四件套（数据结构/计组/OS/计网）', '几乎全新，仅有少量铅笔标注，韵苑或计算机学院东五楼自提。', 75, 220, '教材资料', '东九/主区', '九五新', 'AVAILABLE', 76],
+      ['mk-4', 'u-admin', '科科', '罗技静音无线机械键盘 + 支架（宿舍夜间写代码不扰民）', '红轴轻音手感极佳，支持蓝牙/2.4G 双模切换，自习室和宿舍都很安静。', 185, 399, '数码电子', '东九/主区', '九成新', 'AVAILABLE', 63],
+      ['mk-5', 'u-student', '华华', '索尼 WH-1000XM4 头戴主动降噪耳机（主图学习神器）', '续航强劲、降噪顶级，在东九自习或图书馆戴上瞬间安静，附原装收纳包。', 790, 1699, '数码电子', '韵苑', '九成新', 'AVAILABLE', 112],
     ];
     for (const item of marketItems) {
       db.run(
@@ -418,8 +420,8 @@ export function seedDatabase(db: DbAdapter = getDb(), force = false) {
     }
 
     const lostFound = [
-      ['lf-1', 'u-clublead', '社团负责人', 'found', '东九教学楼 C102 讲台旁捡到一张校园卡', '卡套是蓝色梧桐叶图案，已暂存东九一楼保安值班室，失主可联系核对学号尾号领取。', '东九教学楼 C102', '东九一楼值班室 / 站内私信', '校园卡', 'OPEN'],
-      ['lf-2', 'u-student', '演示学生', 'lost', '百景园二楼瓦罐窗口附近遗落一把深蓝色折叠晴雨伞', '伞柄上有黄色便利贴标记，昨晚 18:30 吃晚饭忘记拿了，拾到必请喝奶茶！', '百景园二楼', '站内私信联系演示学生', '钥匙/雨伞', 'OPEN'],
+      ['lf-1', 'u-clublead', '小小', 'found', '东九教学楼 C102 讲台旁捡到一张校园卡', '卡套是蓝色梧桐叶图案，已暂存东九一楼保安值班室，失主可联系核对学号尾号领取。', '东九教学楼 C102', '东九一楼值班室 / 站内私信', '校园卡', 'OPEN'],
+      ['lf-2', 'u-student', '华华', 'lost', '百景园二楼瓦罐窗口附近遗落一把深蓝色折叠晴雨伞', '伞柄上有黄色便利贴标记，昨晚 18:30 吃晚饭忘记拿了，拾到必请喝奶茶！', '百景园二楼', '站内私信联系华华', '钥匙/雨伞', 'OPEN'],
     ];
     for (const lf of lostFound) {
       db.run(
@@ -430,8 +432,8 @@ export function seedDatabase(db: DbAdapter = getDb(), force = false) {
     }
 
     const errands = [
-      ['er-1', 'u-student', '演示学生', null, null, '韵苑菜鸟驿站代取中件快递送到东五楼门口', '1 件图书包裹（约 1.5kg），我在东五楼机房做软工实验走不开，取件码接单后私信发你，感谢！', '韵苑菜鸟驿站', '计算机学院（东五楼）大厅', 6, `${today}T21:00:00`, 'OPEN'],
-      ['er-2', 'u-clublead', '社团负责人', null, null, '百景园二楼代买一份莲藕排骨瓦罐汤送至主图西门', '写代码太投入来不及排队了，餐费实报实销 + 8 元跑腿费。', '百景园二楼', '图书馆主馆西门', 8, `${today}T19:30:00`, 'OPEN'],
+      ['er-1', 'u-student', '华华', null, null, '韵苑菜鸟驿站代取中件快递送到东五楼门口', '1 件图书包裹（约 1.5kg），我在东五楼机房做软工实验走不开，取件码接单后私信发你，感谢！', '韵苑菜鸟驿站', '计算机学院（东五楼）大厅', 6, `${today}T21:00:00`, 'OPEN'],
+      ['er-2', 'u-clublead', '小小', null, null, '百景园二楼代买一份莲藕排骨瓦罐汤送至主图西门', '写代码太投入来不及排队了，餐费实报实销 + 8 元跑腿费。', '百景园二楼', '图书馆主馆西门', 8, `${today}T19:30:00`, 'OPEN'],
     ];
     for (const er of errands) {
       db.run(
@@ -444,12 +446,12 @@ export function seedDatabase(db: DbAdapter = getDb(), force = false) {
     db.run(
       `INSERT INTO chat_messages (id, sender_id, sender_name, receiver_id, context_type, context_id, content)
        VALUES (?, ?, ?, ?, 'market', 'mk-1', ?)`,
-      ['msg-1', 'u-student', '演示学生', 'u-clublead', '你好！这辆捷安特山地车还在吗？今天下午下课可以去沁苑看看车吗？']
+      ['msg-1', 'u-student', '华华', 'u-clublead', '你好！这辆捷安特山地车还在吗？今天下午下课可以去沁苑看看车吗？']
     );
     db.run(
       `INSERT INTO chat_messages (id, sender_id, sender_name, receiver_id, context_type, context_id, content)
        VALUES (?, ?, ?, ?, 'market', 'mk-1', ?)`,
-      ['msg-2', 'u-clublead', '社团负责人', 'u-student', '在的！下午 17:30 我刚好在百景园门口，可以直接试骑一圈，东九到西十二特别好骑~']
+      ['msg-2', 'u-clublead', '小小', 'u-student', '在的！下午 17:30 我刚好在百景园门口，可以直接试骑一圈，东九到西十二特别好骑~']
     );
 
     // 14. 华中大明星社团与校园活动（借鉴 Penn Clubs）
@@ -471,7 +473,7 @@ export function seedDatabase(db: DbAdapter = getDb(), force = false) {
     db.run(
       `INSERT INTO club_applications (id, club_id, user_id, applicant_name, applicant_major, department, intro, portfolio_url, status)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'INTERVIEWING')`,
-      ['app-seed-1', 'club-unique', 'u-student', '演示学生', '演示班级', 'Web组', '热爱全栈 TypeScript 与软件架构设计，正在和队友一起构建 HustLife 一站式华科校园生活平台，希望加入 Web 组共同打磨开源产品！', '', ]
+      ['app-seed-1', 'club-unique', 'u-student', '华华', '计算机科学与技术', 'Web组', '热爱全栈 TypeScript 与软件架构设计，正在和队友一起构建 HustLife 一站式华科校园生活平台，希望加入 Web 组共同打磨开源产品！', '', ]
     );
 
     const events = [

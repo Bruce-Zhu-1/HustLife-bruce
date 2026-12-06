@@ -18,6 +18,7 @@ import { mapRoutes } from './modules/map/routes.js';
 import { communityRoutes } from './modules/community/routes.js';
 import { marketRoutes } from './modules/market/routes.js';
 import { clubsRoutes } from './modules/clubs/routes.js';
+import { assistantRoutes } from './modules/assistant/routes.js';
 
 const OPENAPI_SPEC = {
   openapi: '3.0.3',
@@ -142,6 +143,7 @@ ${OPENAPI_SPEC.tags.map((t) => `<div class="card"><strong>/api/${t.name}</strong
   app.route('/api/community', communityRoutes);
   app.route('/api/market', marketRoutes);
   app.route('/api/clubs', clubsRoutes);
+  app.route('/api/assistant', assistantRoutes);
 
   app.onError((err, c) => {
     console.error('[HustLife API Error]', err);

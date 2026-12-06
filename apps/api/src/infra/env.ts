@@ -28,7 +28,7 @@ export const env = {
   STORAGE_DRIVER: (process.env.STORAGE_DRIVER ?? 'local') as 'local' | 'supabase',
   LOCAL_UPLOAD_DIR: process.env.LOCAL_UPLOAD_DIR
     ? path.resolve(apiRoot, process.env.LOCAL_UPLOAD_DIR)
-    : path.resolve(apiRoot, 'data/uploads'),
+    : process.env.VERCEL ? '/tmp/hustlife-uploads' : path.resolve(apiRoot, 'data/uploads'),
   SUPABASE_URL: process.env.SUPABASE_URL ?? '',
   SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY ?? '',
   SUPABASE_STORAGE_BUCKET: process.env.SUPABASE_STORAGE_BUCKET ?? 'hustlife-media',

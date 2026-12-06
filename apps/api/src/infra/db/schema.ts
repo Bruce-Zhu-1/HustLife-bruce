@@ -7,6 +7,12 @@ export const SQLITE_DDL = `
 PRAGMA foreign_keys = ON;
 PRAGMA journal_mode = WAL;
 
+CREATE TABLE IF NOT EXISTS assistant_budget (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  used_nano INTEGER NOT NULL DEFAULT 0 CHECK (used_nano >= 0)
+);
+INSERT OR IGNORE INTO assistant_budget (id) VALUES (1);
+
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
   student_id TEXT UNIQUE NOT NULL,

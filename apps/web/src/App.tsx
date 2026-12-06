@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './store/AuthContext';
 import { Layout, type NavKey } from './components/Layout';
 import { ChatDrawer } from './components/ChatDrawer';
+import { CampusAssistant } from './components/CampusAssistant';
 import { LoginView } from './features/auth/LoginView';
 import { DashboardView } from './features/dashboard/DashboardView';
 import { AcademicView } from './features/academic/AcademicView';
@@ -27,7 +28,7 @@ const AppShell: React.FC = () => {
   }
 
   if (!user) {
-    return <LoginView />;
+    return <><LoginView /><CampusAssistant page="登录" /></>;
   }
 
   return (
@@ -58,6 +59,7 @@ const AppShell: React.FC = () => {
       </Layout>
 
       <ChatDrawer open={chatOpen} initialPeer={chatPeer} onClose={() => setChatOpen(false)} />
+      <CampusAssistant key={user.id} page={({ dashboard: '今日', academic: '学业', booking: '自习', life: '生活', map: '地图', community: '树洞', market: '集市', clubs: '社团' })[active]} />
     </>
   );
 };

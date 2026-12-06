@@ -7,10 +7,10 @@ import { HustEmblem } from '../../components/HustEmblem';
 import { HistoryHall } from '../../components/HistoryHall';
 
 const DEMO_ROLES: Array<{ role: UserRole; title: string; name: string; desc: string; icon: React.ComponentType<{ className?: string; strokeWidth?: number }> }> = [
-  { role: 'student', title: '本科生', name: '演示学生', desc: '排课、自习、树洞与集市', icon: GraduationCap },
-  { role: 'club_lead', title: '社团演示账号', name: '社团负责人', desc: '招新审批与活动发布', icon: Users },
-  { role: 'advisor', title: '岗位演示账号', name: '辅导员', desc: '内容审核与小组互评', icon: UserCheck },
-  { role: 'admin', title: '管理演示账号', name: '系统管理员', desc: '全部权限与系统运维', icon: Shield },
+  { role: 'student', title: '本科生', name: '华华', desc: '排课、自习、树洞与集市', icon: GraduationCap },
+  { role: 'club_lead', title: '社团负责人', name: '小小', desc: '招新审批与活动发布', icon: Users },
+  { role: 'advisor', title: '学生工作', name: '辅导员', desc: '内容审核与小组互评', icon: UserCheck },
+  { role: 'admin', title: '系统管理员', name: '科科', desc: '全部权限与系统运维', icon: Shield },
 ];
 
 export const LoginView: React.FC = () => {

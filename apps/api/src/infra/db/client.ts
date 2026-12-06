@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { Pool } from 'pg';
@@ -19,9 +20,12 @@ export interface DbAdapter {
   healthCheck(): { ok: boolean; driver: string; latencyMs: number };
 }
 
-class SqliteDbAdapter implements DbAdapter {
+export class SqliteDbAdapter implements DbAdapter {
   readonly driver = 'sqlite' as const;
   private db: DatabaseSync;
+  dirty = false;
+
+  close() { this.db.close(); }
 
   constructor(filePath: string) {
     if (filePath !== ':memory:') {
@@ -46,6 +50,7 @@ class SqliteDbAdapter implements DbAdapter {
   run(sql: string, params: unknown[] = []) {
     const stmt = this.db.prepare(sql);
     const result = stmt.run(...(params as (string | number | null | Uint8Array)[]));
+    if (result.changes) this.dirty = true;
     return {
       changes: Number(result.changes),
       lastInsertRowid: result.lastInsertRowid,
@@ -78,16 +83,23 @@ export function createSupabasePool(): Pool | null {
   if (env.DB_DRIVER !== 'postgres' || !env.DATABASE_URL) return null;
   return new Pool({
     connectionString: env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false },
+    ssl: { ca: Buffer.from(process.env.SUPABASE_CA_BASE64 ?? '', 'base64').toString() || undefined },
+    max: 3,
+    connectionTimeoutMillis: 8000,
+    idleTimeoutMillis: 10000,
   });
 }
 
 let singletonDb: DbAdapter | null = null;
+export const requestDb = new AsyncLocalStorage<DbAdapter>();
 
 export function getDb(customSqlitePath?: string): DbAdapter {
   if (customSqlitePath) {
     return new SqliteDbAdapter(customSqlitePath);
   }
+  const scoped = requestDb.getStore();
+  if (scoped) return scoped;
+  if (env.DB_DRIVER === 'postgres') throw new Error('Cloud data requires a request context');
   if (!singletonDb) {
     singletonDb = new SqliteDbAdapter(env.SQLITE_PATH);
   }
